@@ -11,4 +11,5 @@ Fast, practical briefings on current AI technology developments. Each report sho
 
 <!-- DAILY_INDEX -->
 
+- [AI Radar — 2026-11-30](2026-11-30.md)
 - [AI Radar — 2026-11-27](2026-11-27.md)
