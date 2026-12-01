@@ -201,34 +201,38 @@
   }
 </style>
 
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#edf7f5",
+        primaryTextColor: "#172033",
+        primaryBorderColor: "#0f766e",
+        lineColor: "#5f6c7b",
+        secondaryColor: "#f7f9fc",
+        tertiaryColor: "#ffffff"
+      },
+      flowchart: { useMaxWidth: true, htmlLabels: true }
+    });
 
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: "base",
-    themeVariables: {
-      primaryColor: "#edf7f5",
-      primaryTextColor: "#172033",
-      primaryBorderColor: "#0f766e",
-      lineColor: "#5f6c7b",
-      secondaryColor: "#f7f9fc",
-      tertiaryColor: "#ffffff"
-    },
-    flowchart: { useMaxWidth: true, htmlLabels: true }
+    const diagrams = [];
+
+    document.querySelectorAll("pre > code.language-mermaid").forEach((codeBlock, index) => {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.id = `mermaid-diagram-${index}`;
+      diagram.textContent = codeBlock.textContent;
+      codeBlock.parentElement.replaceWith(diagram);
+      diagrams.push(diagram);
+    });
+
+    if (diagrams.length > 0) {
+      mermaid.run({ nodes: diagrams }).catch((error) => {
+        console.error("Unable to render Mermaid diagram", error);
+      });
+    }
   });
-
-  const mermaidBlocks = document.querySelectorAll("pre > code.language-mermaid");
-
-  mermaidBlocks.forEach((codeBlock, index) => {
-    const diagram = document.createElement("div");
-    diagram.className = "mermaid";
-    diagram.id = `mermaid-diagram-${index}`;
-    diagram.textContent = codeBlock.textContent;
-    codeBlock.parentElement.replaceWith(diagram);
-  });
-
-  if (mermaidBlocks.length > 0) {
-    await mermaid.run({ querySelector: ".mermaid" });
-  }
 </script>
