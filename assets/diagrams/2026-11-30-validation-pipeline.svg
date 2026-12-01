@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">Governed candidate validation pipeline</title>
+  <desc id="desc">An expert goal flows through candidate generation, checks, and a domain test. Passing candidates are reviewed by an expert, while failures are recorded and revised. Important stages write to a versioned audit record.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#42676a"/></marker>
+    <style>
+      .node { fill: #edf7f5; stroke: #0f766e; stroke-width: 2; rx: 10; }
+      .decision { fill: #fff8df; stroke: #927200; stroke-width: 2; }
+      .result { fill: #f7f9fc; stroke: #526070; stroke-width: 2; rx: 10; }
+      .audit { fill: #edf3ff; stroke: #155e75; stroke-width: 2; rx: 10; }
+      .line { fill: none; stroke: #42676a; stroke-width: 2.5; marker-end: url(#arrow); }
+      .label { font-family: Arial, sans-serif; font-size: 18px; fill: #172033; text-anchor: middle; }
+      .small { font-family: Arial, sans-serif; font-size: 15px; fill: #445266; }
+    </style>
+  </defs>
+  <rect class="node" x="35" y="60" width="185" height="72"/><text class="label" x="127" y="89">Expert goal and</text><text class="label" x="127" y="113">constraints</text>
+  <rect class="node" x="275" y="60" width="185" height="72"/><text class="label" x="367" y="101">Candidate generation</text>
+  <rect class="node" x="515" y="60" width="185" height="72"/><text class="label" x="607" y="89">Schema and policy</text><text class="label" x="607" y="113">checks</text>
+  <rect class="node" x="755" y="60" width="190" height="72"/><text class="label" x="850" y="89">Domain simulator or</text><text class="label" x="850" y="113">test suite</text>
+  <polygon class="decision" points="1045,50 1155,96 1045,142 935,96"/><text class="label" x="1045" y="91">Passes</text><text class="label" x="1045" y="113">thresholds?</text>
+  <path class="line" d="M220 96 H275"/><path class="line" d="M460 96 H515"/><path class="line" d="M700 96 H755"/><path class="line" d="M945 96 H935"/>
+  <rect class="node" x="910" y="230" width="190" height="72"/><text class="label" x="1005" y="271">Expert review</text>
+  <rect class="result" x="625" y="230" width="210" height="72"/><text class="label" x="730" y="259">Record failure</text><text class="label" x="730" y="283">and revise</text>
+  <rect class="result" x="910" y="375" width="225" height="72"/><text class="label" x="1022" y="404">Approved experiment</text><text class="label" x="1022" y="428">or merge</text>
+  <rect class="audit" x="295" y="455" width="230" height="72"/><text class="label" x="410" y="484">Versioned audit record</text>
+  <path class="line" d="M1045 142 V230 H1100"/><text class="small" x="1060" y="185">Yes</text>
+  <path class="line" d="M970 125 L835 230"/><text class="small" x="883" y="180">No</text>
+  <path class="line" d="M1005 302 V375"/><path class="line" d="M607 132 V490 H525"/><path class="line" d="M850 132 V420 H525"/><path class="line" d="M910 266 H525"/>
+</svg>
