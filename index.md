@@ -16,7 +16,7 @@ title: AI Intelligence Hub
   <a class="hub-card" href="daily/">
     <span class="hub-card-label">Daily</span>
     <strong>AI Radar</strong>
-    <span>Latest: January 1, 2027. Briefings on current AI developments, practical tools, papers, and engineering ideas.</span>
+    <span>Latest: January 2, 2027. Briefings on current AI developments, practical tools, papers, and engineering ideas.</span>
   </a>
   <a class="hub-card" href="weekly/">
     <span class="hub-card-label">Weekly</span>
